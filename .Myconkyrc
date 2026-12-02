@@ -1,0 +1,113 @@
+conky.config = {
+	own_window = true,
+	own_window_type = desktop,
+	own_window_class = 'Conky',
+	own_window_transparent = true,
+	own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
+	own_window_argb_visual = true,
+	own_window_argb_value = 60,
+	minimum_width = 850,
+	minimum_height = 1,
+	maximum_width = 225,
+	double_buffer = true,
+	gap_x = 0,
+	gap_y = -200,
+	alignment = 'bottom_right',
+	override_utf8_locale = true,
+	use_xft = true,
+	max_text_width = 0,
+	draw_shades = false,
+	draw_outline = false,
+	default_shade_color = '1f1f1f',
+	default_outline_color = '1f1f1f',
+	uppercase = false,
+	draw_graph_borders = true,
+	default_color = 'darkred',
+	color1 = 'slategrey',-- Horizonal lines
+	color2 = 'cdcdcd',-- Text
+	color3 = 'bb1e40',-- Text
+	color6 = 'darkblue',-- Text
+	draw_borders = false,
+    stippled_borders = 0,
+    background = false,
+    use_spacer = 'left',
+    text_buffer_size = 4096,
+	no_buffers = true,
+    short_units = true,
+    pad_percents = 2,
+    temperature_unit = 'fahrenheit',
+    update_interval = 0.5,
+    if_up_strictness = 'address',
+	cpu_avg_samples = 2,
+	net_avg_samples = 2,
+	background = false,
+	font = 'Zekton:size=8.4:bold',
+	font2 = 'Noto Color Emoji:size=18',
+	xftalpha = 0.9,
+	update_interval = .5,
+	total_run_times = 0,
+	imlib_cache_size = 0,
+};
+
+conky.text = [[
+
+${voffset -15}${color2}${font Zekton:size=10:bold}${offset -1}MainFrame ${voffset 4}${color1}${hr 2}${color}
+${font Zekton:size=24}${alignc}${time %l}:${time %M}${font Zekton:size=20} ${time %p} ${time %a}
+${font Zekton:size=24}${alignc}${time %b} ${font Zekton:size=22}${time %e} ${time %Y}
+
+${voffset -40}${color2}${font Zekton:size=10:bold}${offset -1}Weather ${voffset 4}${color1}${hr 2}
+${color}
+${voffset -5}${font2}${execi 600 curl -s "wttr.in/Hutto?format=%c"}${font}${voffset -10}${goto 40}Now: ${execi 600 curl -s "wttr.in/Hutto?format=%t+"}
+${goto 40}${execi 600 curl -s "wttr.in/Hutto?format=%C"}
+
+${goto -5}${font2}${execi 600 bash ~/Conky/get > ~/Conky/raw.json}${execi 600 cat ~/Conky/raw.json| sed -n '1p'}${font}${voffset -10}${goto 40}${texeci 600 echo "$(date -d today +%a): $(curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[0] | "\(.mintempF)°F | \(.maxtempF)°F"')"}
+${goto 40}${texeci 600 curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[0] | " \(.hourly[1].weatherDesc[0].value)"'}
+
+${goto -5}${font2}${execi 600 bash ~/Conky/get > ~/Conky/raw.json}${execi 600 cat ~/Conky/raw.json| sed -n '2p'}${font}${voffset -10}${goto 40}${texeci 600 echo "$(date -d tomorrow +"%a"): $(curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[1] | "\(.mintempF)°F | \(.maxtempF)°F"')"}
+${goto 40}${texeci 600 curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[1] | " \(.hourly[1].weatherDesc[0].value)"'}
+
+${goto -5}${font2}${execi 600 bash ~/Conky/get > ~/Conky/raw.json}${execi 600 cat ~/Conky/raw.json| sed -n '3p;3q'}${font}${voffset -10}${goto 40} ${texeci 600 echo "$(date -d "+2 day" +"%a"): $(curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[2] | "\(.mintempF)°F | \(.maxtempF)°F"')"}
+${goto 40}${texeci 600 curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[2] | " \(.hourly[1].weatherDesc[0].value)"'}
+
+${voffset -5}${color2}${font Zekton:size=10:bold}${offset -1}SYSTEM ${voffset 4}${color1}${hr 2}
+${color}${voffset 2}${offset -2}${font OpenLogos:size=12}Z${voffset -4}${font}${offset 3}${execpi 3600 lsb_release -ds 2>/dev/null || awk -F= '/^PRETTY_NAME=/{gsub(/"/,""); print $2}' /etc/os-release}
+${color}${voffset 2}${offset -2}${font OpenLogos:size=12}Z${voffset -4}${font}${offset 3}${sysname}${offset 3}${kernel}  ${machine}
+${voffset 2}${font the B.O.M.B. (Best Of Magurno Brushes):size=15}i${voffset -1}${font}${offset 5}XFX Merc ${exec lspci -k|grep "Radeon RX"|cut -c84-93,99-105} OC
+${voffset 2}${font the B.O.M.B. (Best Of Magurno Brushes):size=15}i${voffset -1}${font}${offset 5}${execi 3600 cat /sys/class/dmi/id/board_name|cut -c5-93}
+
+${voffset -15}${color2}${font Zekton:size=10:bold}Ryzen 9 7900X ${freq_g 0}Ghz ${voffset 4}${color1}${hr 2}
+${voffset -5}${color}${font}Vcore: ${execi 2 (sensors -f| grep -A 0 'Vcore:'|cut -c24-32)}
+${voffset 2}${font StyleBats:size=9.9}k${voffset 1}${font}  1 ${offset 5}${cpugraph cpu1 8,50}${offset 8}  2 ${alignc}${cpugraph cpu2 8,50}${offset 5}${alignr}3 ${alignr}${cpugraph cpu3 8,50}
+${voffset 2}${font StyleBats:size=9.9}k${voffset 1}${font}  4${offset 5}${cpugraph cpu4 8,50}${offset 8} 5 ${alignc}${cpugraph cpu5 8,50}${offset 5}${alignr}6 ${alignr}${cpugraph cpu6 8,50}
+${voffset 2}${font StyleBats:size=9.9}k${voffset 1}${font}  7${offset 5}${cpugraph cpu7 8,50}${offset 8} 8 ${alignc}${cpugraph cpu8 8,50}${offset 5}${alignr}9 ${alignr}${cpugraph cpu9 8,50}
+${voffset 2}${font StyleBats:size=9.9}k${voffset 1}${font} 10${offset 5}${cpugraph cpu10 8,50}${offset 8} 11 ${alignc}${cpugraph cpu11 8,50}${offset 5}${alignr} 12 ${alignr}${cpugraph cpu12 8,50}
+${voffset 2}${font StyleBats:size=9.9}k${voffset 1}${font} 13${offset 5}${cpugraph cpu13 8,50}${offset 8} 14 ${alignc}${cpugraph cpu14 8,50}${offset 5}${alignr} 15 ${alignr}${cpugraph cpu15 8,50}
+${voffset 2}${font StyleBats:size=9.9}k${voffset 1}${font} 16${offset 5}${cpugraph cpu16 8,50}${offset 5} 17  ${alignc}${cpugraph cpu17 8,50}${offset 5}${alignr} 18 ${cpugraph cpu18 8,50}
+${voffset 2}${font StyleBats:size=9.9}k${voffset 1}${font} 19${offset 5}${cpugraph cpu19 8,50}${offset 5}20 ${alignc}${cpugraph cpu20 8,50}${offset 5}${alignr} 21  ${cpugraph cpu21 8,50}
+${voffset 2}${font StyleBats:size=9.9}k${voffset 1}${font}22${offset 5}${cpugraph cpu22 8,50}${offset 5}23  ${alignc}${cpugraph cpu23 8,50}${offset 5}${alignr} 24 ${cpugraph cpu24 8,50}
+
+${voffset -5}${color2}${font Zekton:size=10:bold}${offset -1}Disk Info ${voffset 4}${color1}${hr 2}
+${color}${font}Root: ${fs_used /} / ${fs_size /} (${fs_used_perc /}%)
+Read: ${diskio_read /dev/sdb4}  Write: ${diskio_write /dev/sdb4}
+${diskiograph_read /dev/sdb4 10,95} ${diskiograph_write /dev/sdb4 10,95}
+Dev: ${fs_used /media/thomas/Dev} / ${fs_size /media/thomas/Dev} (${fs_used_perc /media/thomas/Dev}%)
+Read: ${diskio_read /dev/sdb2}  Write: ${diskio_write /dev/sdb2}
+${diskiograph_read /dev/sdb2 10,95} ${diskiograph_write /dev/sdb2 10,95}
+LinuxBU: ${fs_used /media/thomas/LinuxBU} / ${fs_size /media/thomas/LinuxBU} (${fs_used_perc /media/thomas/LinuxBU}%)
+Read: ${diskio_read /dev/sdc4}  Write: ${diskio_write /dev/sdc4}
+${diskiograph_read /dev/sdc4 10,95} ${diskiograph_write /dev/sdc4 10,95}
+
+${voffset -15}${color2}${font Zekton:size=10:bold}${offset -1}TEMPS & FANS ${voffset 4}${color1}${hr 2}
+${color}${font}${voffset -2}CPU: ${execi 2 (sensors | grep -A 0 'CPU:'|cut -c26-31)}C${alignc}${alignr}CPU/Pump:${execi 2 (sensors -f| grep -A 0 'CPU Fan'|cut -c23-28)}/${execi 2 (sensors|grep -A 0 'Pump:'|cut -c24-27)}
+Rear:${execi 2 (sensors -f|grep -m 1 'Rear'|cut -c23-27)}${alignc}${alignr}F-Top:${execi 2 (sensors -f|grep -m 1 'F-Top'|cut -c23-27)}
+F-Mid:${execi 2 (sensors -f|grep -m 1 'F-Mid'|cut -c23-27)}${alignc}${alignr}F-Low:${execi 2 (sensors -f|grep -m 1 'F-Low:'|cut -c23-27)}
+GPU: ${execi 2 sensors | grep junction | cut -c 16-19} °C${alignr}Fan: ${execi 2 sensors | grep fan1 | cut -c 14-21}
+
+${voffset -15}${color2}${font Zekton:size=10:bold}${offset -1}NETWORK ${voffset 4}${color1}${hr 2}
+${color}${if_up wlan0}
+${voffset -25}${font Poky:size=12}Y${font}${goto 32}${voffset -1}Signal ${execi 10 ~/Conky/wifi-scan|grep "%"|cut -c 1-4} ${alignr}${execi 10 iw dev wlan0 link | grep SSID: | cut -d " " -f 2}
+${voffset -1}${font VariShapes Solid:size=12}Q${font}${goto 32}${voffset -3}Download:${downspeed wlan0}${alignr}Total:${totaldown wlan0}
+${voffset -1}${font VariShapes Solid:size=12}q${font}${goto 32}${voffset -3}Upload:${upspeed wlan0}${alignr}Total:${totalup wlan0}
+${endif}
+${voffset -18}${font Poky:size=12}Y${font}${goto 32}${voffset -1}Freqs${alignr}${execi 10 ~/Conky/wifi-scan|grep "freq"| tr -s ' '|cut -d' ' -f2,4,6}
+]];
