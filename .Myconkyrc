@@ -52,7 +52,7 @@ conky.config = {
 conky.text = [[
 
 ${voffset -15}${color2}${font Zekton:size=10:bold}${offset -1}MainFrame ${voffset 4}${color1}${hr 2}${color}
-${font Zekton:size=24}${alignc}${time %l}:${time %M}${font Zekton:size=20} ${time %p} ${time %a}
+${font Zekton:size=24}${alignc}${time %l}:${time %M}${font Zekton:size=20} ${time %p} ${time %A}
 ${font Zekton:size=24}${alignc}${time %b} ${font Zekton:size=22}${time %e} ${time %Y}
 
 ${voffset -40}${color2}${font Zekton:size=10:bold}${offset -1}Weather ${voffset 4}${color1}${hr 2}
@@ -60,13 +60,13 @@ ${color}
 ${voffset -5}${font2}${execi 600 curl -s "wttr.in/Hutto?format=%c"}${font}${voffset -10}${goto 40}Now: ${execi 600 curl -s "wttr.in/Hutto?format=%t+"}
 ${goto 40}${execi 600 curl -s "wttr.in/Hutto?format=%C"}
 
-${goto -5}${font2}${execi 600 bash ~/Conky/get > ~/Conky/raw.json}${execi 600 cat ~/Conky/raw.json| sed -n '1p'}${font}${voffset -10}${goto 40}${texeci 600 echo "$(date -d today +%a): $(curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[0] | "\(.mintempF)°F | \(.maxtempF)°F"')"}
+${goto -5}${font2}${execi 600 bash ~/Conky/get > ~/Conky/raw.json}${execi 600 cat ~/Conky/raw.json| sed -n '1p'}${font}${voffset -10}${goto 40}${texeci 600 echo "$(date -d today +%A): $(curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[0] | "\(.mintempF)°F | \(.maxtempF)°F"')"}
 ${goto 40}${texeci 600 curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[0] | " \(.hourly[1].weatherDesc[0].value)"'}
 
-${goto -5}${font2}${execi 600 bash ~/Conky/get > ~/Conky/raw.json}${execi 600 cat ~/Conky/raw.json| sed -n '2p'}${font}${voffset -10}${goto 40}${texeci 600 echo "$(date -d tomorrow +"%a"): $(curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[1] | "\(.mintempF)°F | \(.maxtempF)°F"')"}
+${goto -5}${font2}${execi 600 bash ~/Conky/get > ~/Conky/raw.json}${execi 600 cat ~/Conky/raw.json| sed -n '2p'}${font}${voffset -10}${goto 40}${texeci 600 echo "$(date -d tomorrow +"%A"): $(curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[1] | "\(.mintempF)°F | \(.maxtempF)°F"')"}
 ${goto 40}${texeci 600 curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[1] | " \(.hourly[1].weatherDesc[0].value)"'}
 
-${goto -5}${font2}${execi 600 bash ~/Conky/get > ~/Conky/raw.json}${execi 600 cat ~/Conky/raw.json| sed -n '3p;3q'}${font}${voffset -10}${goto 40} ${texeci 600 echo "$(date -d "+2 day" +"%a"): $(curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[2] | "\(.mintempF)°F | \(.maxtempF)°F"')"}
+${goto -5}${font2}${execi 600 bash ~/Conky/get > ~/Conky/raw.json}${execi 600 cat ~/Conky/raw.json| sed -n '3p;3q'}${font}${voffset -10}${goto 40} ${texeci 600 echo "$(date -d "+2 day" +"%A"): $(curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[2] | "\(.mintempF)°F | \(.maxtempF)°F"')"}
 ${goto 40}${texeci 600 curl -s 'wttr.in/Hutto+TX?format=j1' | jq -r '.weather[2] | " \(.hourly[1].weatherDesc[0].value)"'}
 
 ${voffset -5}${color2}${font Zekton:size=10:bold}${offset -1}SYSTEM ${voffset 4}${color1}${hr 2}
